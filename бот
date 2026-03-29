@@ -1,0 +1,80 @@
+import telebot
+import random
+    
+# Замени 'TOKEN' на токен твоего бота
+# Этот токен ты получаешь от BotFather, чтобы бот мог работать
+bot = telebot.TeleBot("8720724048:AAGZoT2UWDF5U0ZdkgqZhHjmhxYMfYn7EN8")
+    
+@bot.message_handler(commands=['start'])
+def send_welcome(message):
+    bot.reply_to(message, "Привет! Я твой Telegram бот. Напиши что-нибудь!")
+    
+@bot.message_handler(commands=['hello'])
+def send_hello(message):
+    bot.reply_to(message, "Привет! Как дела?")
+    
+@bot.message_handler(commands=["joke"])
+def send_joke(message):
+    bot.reply_to(message, "Почему динозавры не могут хлопать в ладоши? Потому что они все вымерли")
+
+@bot.message_handler(commands=['bye'])
+def send_bye(message):
+    bot.reply_to(message, "Пока! Удачи!")
+    
+@bot.message_handler(commands=['goodmorning'])
+def send_goodmorning(message):
+    bot.reply_to(message, "Доброе утро!")
+    
+@bot.message_handler(func=lambda message: True)
+def echo_all(message):
+    bot.reply_to(message, message.text)
+
+def flip_coin():
+    flip = random.randint(0, 2)
+    if flip == 0:
+        return "ОРЕЛ"
+    else:
+        return "РЕШКА"
+    ()
+@bot.message_handler(commands=["image"])
+def send_photo(message):
+    with open("fyfg,k\cykgvgulbul.png", "rb") as f:
+       bot.send_photo(message.chat.id, f)
+ 
+import os
+oss = "meme.png", "meme2.png"
+rand = random.choice(oss)
+@bot.message_handler(commands=["imagee"])
+def send_photo(message):
+    with open(f's/rand.png', 'rb') as f:  
+        bot.send_photo(message.chat.id, f)  
+
+@bot.message_handler(func=lambda message: True)
+def echo_message(message):
+    bot.reply_to(message, message.text)
+
+
+@bot.message_handler(commands=["gw"])
+def send_thbg(message):
+    bot.reply_to(message, "")
+
+
+@bot.message_handler(commands=["plastic1"])
+def send_p(message):
+    bot.reply_to(message, "Из пластика можно сделать садовые фигуры: из бутылок можно собрать фламинго, лебедей, пальмы")
+
+@bot.message_handler(commands=["plastic2"])
+def send_p2(message):
+    bot.reply_to(message, "Из бутылок можно сделать практичные вещи: бордюры для клумб, кормушки для птиц, вертикальные грядки и системы капельного полива")
+
+links = ['https://dzen.ru/a/Yezp5WbK0hMwksj3',
+         'https://www.forbes.ru/sustainability/554664-kataklizmy-i-vymiranie-vidov-s-kakimi-riskami-stolknetsa-celovecestvo-k-2036-godu',
+         'https://www.dk.ru/news/237160609'
+]
+@bot.message_handler(commands=["econews"])
+def send_problem(message):
+    bot.reply_to(message, random.choice(links))
+
+
+bot.polling()
+
